@@ -1,0 +1,86 @@
+### Variabel
+@host = http://localhost:3000
+@token = tempel_accessToken_di_sini
+
+### ===== AUTH =====
+### Register
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{ "username": "cia_admin", "password": "passwordku123", "nama": "Rosa Ardila" }
+
+### Login (response berisi accessToken -> salin ke @token di atas)
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "username": "cia_admin", "password": "passwordku123" }
+
+### Login salah berulang kali (>5x per menit) -> 429 Too Many Requests
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "username": "cia_admin", "password": "salah" }
+
+### ===== SISWA (privat) =====
+### Tanpa token -> 401
+GET {{host}}/siswa
+
+### Create
+POST {{host}}/siswa
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nisn": "3201234567",
+  "nama": "Aisyah Putri",
+  "tanggalLahir": "2020-05-17",
+  "jenisKelamin": "P",
+  "kelompok": "A",
+  "namaOrangTua": "Budi Santoso",
+  "alamat": "Jl. Telekomunikasi No. 1, Bandung"
+}
+
+### Create duplikat NISN -> 409 Conflict
+POST {{host}}/siswa
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nisn": "3201234567", "nama": "Duplikat", "tanggalLahir": "2020-01-01", "jenisKelamin": "L", "kelompok": "B", "namaOrangTua": "Ayah" }
+
+### Validasi gagal -> 400
+POST {{host}}/siswa
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nisn": "123", "nama": "A", "jenisKelamin": "X", "kelompok": "C" }
+
+### Read semua
+GET {{host}}/siswa
+Authorization: Bearer {{token}}
+
+### Filter kelompok (where)
+GET {{host}}/siswa?kelompok=A
+Authorization: Bearer {{token}}
+
+### Statistik (count / groupBy)
+GET {{host}}/siswa/statistik
+Authorization: Bearer {{token}}
+
+### Read satu
+GET {{host}}/siswa/1
+Authorization: Bearer {{token}}
+
+### Id tidak ada -> 404
+GET {{host}}/siswa/9999
+Authorization: Bearer {{token}}
+
+### Update
+PATCH {{host}}/siswa/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "kelompok": "B", "alamat": "Alamat baru" }
+
+### Delete
+DELETE {{host}}/siswa/1
+Authorization: Bearer {{token}}

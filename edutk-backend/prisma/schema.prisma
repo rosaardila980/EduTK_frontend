@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum JenisKelamin {
+  L
+  P
+}
+
+model Siswa {
+  id           Int          @id @default(autoincrement())
+  nisn         String       @unique
+  nama         String
+  tanggalLahir DateTime
+  jenisKelamin JenisKelamin
+  kelompok     String // "A" atau "B"
+  namaOrangTua String
+  alamat       String?
+  aktif        Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String // hasil hash bcrypt, bukan plaintext
+  nama      String
+  createdAt DateTime @default(now())
+}

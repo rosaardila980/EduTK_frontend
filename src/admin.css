@@ -1,0 +1,140 @@
+/* Tema halaman admin (login + data siswa).
+   Warna & font disalin dari style.css Tugas 4 (hijau/kuning/navy).
+   Semua aturan di-scope ke .admin-page supaya tidak mengubah Beranda. */
+.admin-page {
+  --hijau: #2f7d5b;
+  --hijau-tua: #1f5a42;
+  --hijau-muda: #dff0e7;
+  --kuning: #f2b632;
+  --kuning-muda: #fdf0cc;
+  --biru-muda: #dcebf7;
+  --navy: #1f2a44;
+  --abu: #5b6577;
+  --latar: #f2f6f4;
+  --garis: #d8e2dd;
+
+  min-height: 100vh;
+  background: var(--latar);
+  color: var(--navy);
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+.admin-page *, .admin-page *::before, .admin-page *::after { box-sizing: border-box; }
+
+/* ---------- Navbar ---------- */
+.admin-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  padding: .75rem clamp(16px, 5vw, 96px);
+  background: var(--hijau);
+}
+.admin-brand {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  color: #fff; font: inherit; font-size: 1.35rem; font-weight: 800;
+}
+.admin-nav-link {
+  display: inline-block; padding: .45rem .8rem; border: 0; border-radius: 6px;
+  background: transparent; color: rgba(255,255,255,.85);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.admin-nav-link:hover, .admin-nav-link.active {
+  background: var(--kuning); color: var(--navy);
+}
+
+/* ---------- Konten ---------- */
+.admin-main { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+.admin-narrow { max-width: 640px; }
+.admin-page h1 { margin: 0 0 .5rem; font-size: 2rem; font-weight: 800; color: var(--hijau-tua); }
+.admin-page h2 { margin: 0 0 .75rem; font-size: 1.35rem; font-weight: 700; color: var(--hijau-tua); }
+.admin-lead { margin: 0 0 1.5rem; color: var(--abu); }
+.admin-center { text-align: center; }
+.admin-center .admin-lead { margin-left: auto; margin-right: auto; max-width: 40rem; }
+
+.admin-card {
+  margin-bottom: 1.25rem; padding: 1.25rem;
+  background: #fff; border: 1px solid var(--garis); border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(31, 42, 68, .06);
+}
+
+/* ---------- Form ---------- */
+.admin-page label { display: block; margin: 0 0 .35rem; font-weight: 700; }
+.admin-field { margin-bottom: 1rem; }
+.admin-page input, .admin-page select {
+  width: 100%; padding: .65rem .85rem;
+  font: inherit; color: var(--navy); background: #fff;
+  border: 1px solid var(--garis); border-radius: 8px;
+}
+.admin-page input:focus, .admin-page select:focus {
+  outline: none; border-color: var(--hijau);
+  box-shadow: 0 0 0 .2rem rgba(242, 182, 50, .45);
+}
+.admin-grid {
+  display: grid; gap: .85rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+/* ---------- Tombol ---------- */
+.btn-hijau, .btn-outline-hijau, .btn-outline-bahaya {
+  display: inline-block; padding: .6rem 1rem; border-radius: 8px;
+  font: inherit; font-weight: 700; cursor: pointer; border: 1px solid var(--hijau);
+}
+.btn-hijau { background: var(--hijau); color: #fff; }
+.btn-hijau:hover:not(:disabled) { background: var(--hijau-tua); border-color: var(--hijau-tua); }
+.btn-hijau:disabled { opacity: .7; cursor: wait; }
+.btn-outline-hijau { background: transparent; color: var(--hijau-tua); }
+.btn-outline-hijau:hover { background: var(--hijau-muda); }
+.btn-outline-bahaya { background: transparent; color: #a12a36; border-color: #c9444f; }
+.btn-outline-bahaya:hover { background: #fbe3e5; }
+.btn-blok { width: 100%; }
+.btn-kecil { padding: .3rem .65rem; font-size: .9rem; }
+
+/* ---------- Alert ---------- */
+.admin-alert {
+  margin-bottom: 1rem; padding: .7rem 1rem; border-radius: 8px;
+  color: #842029; background: #f8d7da; border: 1px solid #f1aeb5;
+}
+
+/* ---------- Statistik ---------- */
+.admin-stats {
+  display: grid; gap: 1rem; margin-bottom: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.admin-stat {
+  padding: 1rem; background: #fff; border: 1px solid var(--garis);
+  border-top: 4px solid var(--kuning); border-radius: 12px;
+}
+.admin-stat .angka { font-size: 1.8rem; font-weight: 800; color: var(--hijau-tua); line-height: 1.1; }
+.admin-stat .label { color: var(--abu); font-size: .9rem; }
+
+/* ---------- Tabel ---------- */
+.admin-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.admin-toolbar select { width: auto; }
+.admin-tablewrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; background: #fff; }
+.admin-table th {
+  padding: .7rem .75rem; text-align: left; white-space: nowrap;
+  background: var(--hijau-muda); color: var(--hijau-tua);
+}
+.admin-table td { padding: .7rem .75rem; border-top: 1px solid var(--garis); vertical-align: middle; }
+.admin-table .aksi { text-align: right; white-space: nowrap; }
+.admin-kosong { padding: 1.5rem; text-align: center; color: var(--abu); }
+.badge-kel { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 700; }
+.badge-kel.A { background: var(--hijau-muda); color: var(--hijau-tua); }
+.badge-kel.B { background: var(--biru-muda); color: #1d4e7a; }
+
+@media (max-width: 600px) {
+  .admin-page h1 { font-size: 1.6rem; }
+  .admin-brand { font-size: 1.15rem; }
+}
+
+/* ---------- Tambahan untuk halaman login ---------- */
+.admin-wide { max-width: 780px; }
+.admin-page a { color: var(--hijau); }
+.admin-page a.admin-nav-link { color: rgba(255,255,255,.85); text-decoration: none; }
+.admin-page a.admin-nav-link:hover { color: var(--navy); }
+.admin-card p { margin: 0 0 .75rem; }
+.admin-info {
+  margin-bottom: 1rem; padding: .7rem 1rem; border-radius: 8px;
+  color: #1d4e7a; background: var(--biru-muda); border: 1px solid #b6d4ec;
+}
+.admin-footer { padding: 1.5rem 1rem 2rem; text-align: center; color: var(--abu); font-size: .95rem; }
